@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run dev:*)",
+      "Bash(npx shadcn@latest add accordion)",
+      "Bash(cat:*)",
+      "Bash(npm install framer-motion)",
+      "Bash(npm install:*)"
+    ]
+  }
+}

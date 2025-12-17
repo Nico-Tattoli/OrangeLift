@@ -1,7 +1,7 @@
 import { useRef, useState, lazy, Suspense } from 'react';
 import { pushEvent } from '../utils/analytics';
 
-const Prism = lazy(() => import('./Prism'));
+const Beams = lazy(() => import('./ui/Beams'));
 
 const ContactSection = () => {
   const formRef = useRef(null);
@@ -42,19 +42,17 @@ const ContactSection = () => {
 
   return (
     <section aria-labelledby="contact-title" className="relative overflow-hidden">
-      <div className="absolute inset-0 z-0" style={{ width: '100%', height: '100%', filter: 'hue-rotate(-90deg) saturate(1.3)' }}>
+      <div className="absolute inset-0 z-0" style={{ width: '100%', height: '100%' }}>
         <Suspense fallback={<div style={{ width: '100%', height: '100%', background: 'transparent' }} />}>
-          <Prism
-            animationType="hover"
-            timeScale={1.9}
-            height={4.9}
-            baseWidth={3.5}
-            scale={2}
-            hueShift={3.06}
-            colorFrequency={4}
-            noise={0}
-            glow={0.6}
-            suspendWhenOffscreen={true}
+          <Beams
+            beamWidth={8.7}
+            beamHeight={30}
+            beamNumber={20}
+            lightColor="#E47914"
+            speed={2}
+            noiseIntensity={1.75}
+            scale={0.2}
+            rotation={30}
           />
         </Suspense>
       </div>

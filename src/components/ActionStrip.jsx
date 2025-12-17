@@ -10,32 +10,26 @@ const ActionStrip = () => {
     {
       id: 'manovrabilita',
       title: 'Manovrabilità in spazi stretti',
+      subtitle: 'Movimentazione precisa in corsie e aree ristrette',
       description: 'Transpallet elettrico – Compatto e preciso.',
-      extendedDescription: 'I transpallet elettrici OrangeLift garantiscono manovrabilità eccezionale anche negli spazi più ristretti. Dotati di comandi intuitivi e raggio di sterzata ridotto, permettono movimentazioni precise in magazzini, corsie e aree di carico dove lo spazio è limitato. Ideali per ambienti con layout complessi e alta densità di scaffalature.',
+      extendedDescription: 'Guarda come i nostri transpallet elettrici si muovono con precisione millimetrica anche negli spazi più angusti. Grazie al raggio di sterzata ridotto e ai comandi intuitivi, le operazioni in magazzini con layout complessi, corsie strette e alta densità di scaffalature diventano semplici ed efficienti. Una manovrabilità eccezionale che riduce i tempi di movimentazione e aumenta la produttività, anche quando lo spazio disponibile è minimo.',
       imageAlt: 'Micro-video: Manovrabilità in spazi stretti',
-      imageFilename: 'micro_manovrabilita_720p.mp4',
+      videoFilename: 'Transpallet elettrico.webm',
+      images: ['transpallet elettrico.png'],
       catalogLink: '[LINK_CAT_TRANSPALLET_ELETTRICI]?utm_source=orangelift.it&utm_medium=referral&utm_campaign=brand&utm_content=modal_manovrabilita',
       dataPosition: 'modal_manovrabilita'
     },
     {
       id: 'picking-quota',
       title: 'Picking in quota',
+      subtitle: 'Accesso sicuro ed efficiente alle scaffalature alte',
       description: 'Piattaforma mobile picking – Controllo intuitivo.',
-      extendedDescription: 'Le piattaforme mobile picking OrangeLift sono progettate per operazioni di prelievo in quota sicure ed efficienti. Con comandi ergonomici e piattaforme stabili con protezioni laterali, permettono agli operatori di accedere rapidamente a scaffalature alte mantenendo sempre il massimo controllo e sicurezza durante le operazioni.',
+      extendedDescription: 'Scopri come le nostre piattaforme mobile picking permettono operazioni di prelievo in quota in totale sicurezza. Con comandi ergonomici che rispondono con precisione, piattaforme stabili e protezioni laterali integrate, gli operatori accedono rapidamente a scaffalature alte mantenendo sempre il massimo controllo. Una soluzione che massimizza la produttività e garantisce la sicurezza in ogni momento, anche durante le operazioni più delicate di picking ad alta quota.',
       imageAlt: 'Micro-video: Picking in quota',
-      imageFilename: 'micro_picking-quota_720p.mp4',
+      videoFilename: 'Piattaforma aerea.webm',
+      images: ['PIATTAFORMA MOBILE PICKING.png'],
       catalogLink: '[LINK_CAT_PIATTAFORME_PICKING]?utm_source=orangelift.it&utm_medium=referral&utm_campaign=brand&utm_content=modal_picking-quota',
       dataPosition: 'modal_picking-quota'
-    },
-    {
-      id: 'pulizia-carico',
-      title: 'Pulizia aree di carico',
-      description: 'Lavapavimenti uomo a bordo – Fino a ~3100 m²/h.',
-      extendedDescription: 'I lavapavimenti industriali OrangeLift uomo a bordo sono perfetti per grandi superfici come aree di carico, piazzali e magazzini. Con capacità operative fino a 3100 m²/h (modello dipendente), serbatoi capaci e batterie ad alta autonomia, garantiscono pulizia profonda riducendo drasticamente i tempi di intervento.',
-      imageAlt: 'Micro-video: Pulizia aree di carico',
-      imageFilename: 'micro_lavapavimenti_720p.mp4',
-      catalogLink: '[LINK_CAT_LAVAPAVIMENTI]?utm_source=orangelift.it&utm_medium=referral&utm_campaign=brand&utm_content=modal_pulizia-carico',
-      dataPosition: 'modal_pulizia-carico'
     }
   ];
 
@@ -82,19 +76,11 @@ const ActionStrip = () => {
                 />
               </div>
 
-              {(tile.id === 'manovrabilita' || tile.id === 'picking-quota') ? (
-                <OptimizedVideo
-                  className="media tile-video"
-                  src={tile.id === 'manovrabilita' ? '/Transpallet elettrico.webm' : '/Piattaforma aerea.webm'}
-                  ariaLabel={tile.imageAlt}
-                />
-              ) : (
-                <div
-                  className="media ph-video"
-                  aria-label={tile.imageAlt}
-                  data-filename={tile.imageFilename}
-                />
-              )}
+              <OptimizedVideo
+                className="media tile-video"
+                src={`/${tile.videoFilename}`}
+                ariaLabel={tile.imageAlt}
+              />
               <div className="body">
                 <h3>{tile.title}</h3>
               </div>

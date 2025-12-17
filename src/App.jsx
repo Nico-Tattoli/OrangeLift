@@ -16,7 +16,6 @@ const App = () => {
 
     const catalogLinks = Array.from(document.querySelectorAll("[data-evt='catalog']"));
     const whatsappLinks = Array.from(document.querySelectorAll("[data-evt='whatsapp']"));
-    const faqDetails = Array.from(document.querySelectorAll('.faq details'));
 
     const handleCatalog = event => {
       const target = event.currentTarget;
@@ -25,22 +24,36 @@ const App = () => {
 
     const handleWhatsapp = () => pushEvent('whatsapp_click');
 
-    const handleFaqToggle = event => {
-      const target = event.currentTarget;
-      if (target.open) {
-        const summary = target.querySelector('summary');
-        pushEvent('faq_open', { question: summary?.textContent?.trim() });
+    const handleFaqClick = event => {
+      const trigger = event.currentTarget;
+      // Check if accordion is opening (data-state will be 'closed' before opening)
+      if (trigger.getAttribute('data-state') === 'closed') {
+        const question = trigger.textContent?.trim();
+        pushEvent('faq_open', { question });
       }
     };
 
+    // Setup FAQ tracking after FaqSection is loaded (lazy loaded)
+    const setupFaqTracking = () => {
+      const faqTriggers = Array.from(document.querySelectorAll('.faq-question'));
+      faqTriggers.forEach(trigger => trigger.addEventListener('click', handleFaqClick));
+      return faqTriggers;
+    };
+
+    // Give time for lazy-loaded components to render
+    const faqTimeout = setTimeout(() => {
+      setupFaqTracking();
+    }, 100);
+
     catalogLinks.forEach(link => link.addEventListener('click', handleCatalog));
     whatsappLinks.forEach(link => link.addEventListener('click', handleWhatsapp));
-    faqDetails.forEach(item => item.addEventListener('toggle', handleFaqToggle));
 
     return () => {
+      clearTimeout(faqTimeout);
       catalogLinks.forEach(link => link.removeEventListener('click', handleCatalog));
       whatsappLinks.forEach(link => link.removeEventListener('click', handleWhatsapp));
-      faqDetails.forEach(item => item.removeEventListener('toggle', handleFaqToggle));
+      const faqTriggers = Array.from(document.querySelectorAll('.faq-question'));
+      faqTriggers.forEach(trigger => trigger.removeEventListener('click', handleFaqClick));
     };
   }, []);
 

@@ -1,5 +1,5 @@
 import PillNav from './PillNav';
-import logo from '../assets/logo-orange-parts.png';
+import logo from '../assets/logo-orangelift-full.png';
 import logoForkup from '../assets/logo-forkup-orizzontale.png';
 
 const Header = () => {
